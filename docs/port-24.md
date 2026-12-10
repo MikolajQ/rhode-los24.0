@@ -86,6 +86,7 @@ Stan 14.10.2026. Przepis powstał z `rhode-los23.2` (0.2.0): ten sam układ i sk
 | `frameworks_base` | `0194-FrameTracker-Silence-logspam.patch` | Zbędna w A17: komunikatów „Missing HWUI/SF jank callback” już nie ma w FrameTracker |
 | `frameworks_base` | `0208-Remove-extra-shade-expansion-trace-markers.patch` | Już w A17: commit AOSP (Caitlin Shkuratov, 10.2025) — git am pominął jako nałożony |
 | `frameworks_base` | `0209-Remove-debug-logs.patch` | Już w A17: commit AOSP (Varun Murthy, 10.2025) — git am pominął jako nałożony |
+| `frameworks_base` | `0201-Fix-caching-issue-for-product-strategies.patch` (seria 24.0, usunięta 10.12.2026) | Już w lineage-24.0 (stan 10.12.2026): AudioSystemAdapter.loadProductStrategies() nie zapisuje pustej ani wyłącznie wewnętrznej listy strategii, a getAudioProductStrategies() zwraca wtedy pustą listę — ta sama poprawka w innej postaci, łatka przestała wchodzić |
 
 ### Łatki przeniesione ręcznie albo wzięte z innego projektu
 

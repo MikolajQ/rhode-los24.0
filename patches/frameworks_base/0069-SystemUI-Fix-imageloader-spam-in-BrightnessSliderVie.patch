@@ -1,8 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Pranav Vashi <neobuddy89@gmail.com>
 Date: Thu, 23 Oct 2025 01:53:41 +0530
-Subject: [PATCH 069/220] SystemUI: Fix imageloader spam in
- BrightnessSliderViewModel
+Subject: [PATCH] SystemUI: Fix imageloader spam in BrightnessSliderViewModel
 
 * Image decoder cannot handle vector XML.
 
@@ -37,7 +36,7 @@ Signed-off-by: Dmitrii <bankersenator@gmail.com>
  1 file changed, 4 insertions(+), 10 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/brightness/ui/viewmodel/BrightnessSliderViewModel.kt b/packages/SystemUI/src/com/android/systemui/brightness/ui/viewmodel/BrightnessSliderViewModel.kt
-index 79b96bc84..38f450a7c 100644
+index a3ff9c928d..1d99f83e2e 100644
 --- a/packages/SystemUI/src/com/android/systemui/brightness/ui/viewmodel/BrightnessSliderViewModel.kt
 +++ b/packages/SystemUI/src/com/android/systemui/brightness/ui/viewmodel/BrightnessSliderViewModel.kt
 @@ -22,6 +22,7 @@ import androidx.annotation.FloatRange
@@ -56,15 +55,15 @@ index 79b96bc84..38f450a7c 100644
  import com.android.systemui.haptics.slider.compose.ui.SliderHapticsViewModel
  import com.android.systemui.lifecycle.HydratedActivatable
  import com.android.systemui.res.R
-@@ -61,7 +61,6 @@ constructor(
+@@ -63,7 +63,6 @@ constructor(
      private val falsingInteractor: FalsingInteractor,
      @Assisted val supportsMirroring: Boolean,
      private val brightnessWarningToast: BrightnessWarningToast,
 -    private val imageLoader: ImageLoader,
+     private val msdlPlayer: MSDLPlayer,
  ) : HydratedActivatable() {
  
-     init {
-@@ -101,14 +100,9 @@ constructor(
+@@ -104,14 +103,9 @@ constructor(
  
      suspend fun loadImage(@DrawableRes resId: Int, context: Context): Icon.Loaded? {
          return withTimeoutOrNull(500L) {
@@ -82,3 +81,6 @@ index 79b96bc84..38f450a7c 100644
          }
      }
  
+-- 
+2.56.1
+
