@@ -25,3 +25,17 @@ konta Google — WhatsApp z nich korzysta), wszystkie XML-e (permissions, syscon
 
 `privapp-permissions-google-product.xml` zawiera blok `com.google.android.gms.supervision` — allowlist dla
 GmsSupervision z gapps-extras; nie ruszać.
+
+## 0002-drop-Play-Store-from-the-standby-exemptions.patch
+
+Usuwa `<allow-in-power-save-except-idle package="com.android.vending" />` z `google.xml`, więc Sklep Play
+podlega zwykłym koszykom App Standby. Ta sama łatka co w a50s-los24.0. GMS zostaje na liście.
+
+**Po instalacji buildu z 0002 sprawdzić op `ACTIVATE_VPN`.** Sklep ≥ 51.8 (targetSdk 37) bez tej linii pada przy pobieraniu:
+`DownloadService` startuje FGS typu `systemExempted`, a ten wymaga zwolnienia systemowego albo `SCHEDULE_EXACT_ALARM` /
+`USE_EXACT_ALARM` / op `ACTIVATE_VPN`. Na rhode potwierdzone 19.12.2026 (Sklep 55.1.15, 7 crashy; automatyczne
+aktualizacje potrafią mimo to przejść). Rozwiązanie: `cmd appops set com.android.vending ACTIVATE_VPN allow`.
+Sklep nie ma `VpnService`, a Doze i koszyk zostają bez zmian. Op ginie po „Resetuj ustawienia aplikacji”.
+
+Instalacja zatwierdzana zdalnie w Family Link startuje z tą zmianą od razu przy zgaszonym ekranie (19.12.2026);
+po długim, głębokim Doze nie sprawdzono.

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Kontrola tego, co trafi do obrazu: GApps przycięte przez patches/vendor_gapps/0001, Family Link (GmsSupervision).
+# Kontrola tego, co trafi do obrazu: GApps przycięte przez patches/vendor_gapps/0001, Family Link (GmsSupervision),
+# Sklep Play bez wyjątku od czuwania (0002).
 # 17.10.2026: release 20261016 miał Velvet, talkback, Wellbeing, GoogleRestore, MarkupGoogle_v2 i GoogleFeedback,
 # choć 0001 je wycina — wyszło dopiero na telefonie (to samo w a50s-los24.0, skąd ten skrypt).
 #   check-image.sh pre  <korzeń>  przed kompilacją (krok „Szybki test kompilacji”, po m module-info): drzewo po łatkach
@@ -21,6 +22,8 @@ if [ "$MODE" = pre ]; then
       grep -qE "^[[:space:]]+$p( |\\\\|$)" "$ROOT/vendor/gapps/$f" && err "vendor/gapps/$f nadal dodaje $p (patches/vendor_gapps/0001 nie wszedł?)"
     done
   done
+  grep -q 'allow-in-power-save-except-idle package="com.android.vending"' "$ROOT/vendor/gapps/common/proprietary/product/etc/sysconfig/google.xml" \
+    && err "google.xml w drzewie nadal zwalnia Sklep Play z czuwania (patches/vendor_gapps/0002)"
   PP="$OUT/product_packages.txt"
   if [ -s "$PP" ]; then
     for p in $PRUNED; do grep -qx "$p" "$PP" && err "$p na liście pakietów produktu ($PP)"; done
@@ -38,6 +41,8 @@ elif [ "$MODE" = post ]; then
     [ -e "$OUT/$p" ] && err "w obrazie jest $p obok Launcher3QuickStep"
   done
   [ -e "$OUT/product/priv-app/GmsSupervision/GmsSupervision.apk" ] || err "w obrazie brak product/priv-app/GmsSupervision (gapps-extras, Family Link)"
+  grep -q 'allow-in-power-save-except-idle package="com.android.vending"' "$OUT/product/etc/sysconfig/google.xml" 2>/dev/null \
+    && err "Sklep Play w obrazie nadal zwolniony z czuwania"
 else
   echo "nieznany tryb: $MODE"; exit 2
 fi

@@ -1,0 +1,14 @@
+diff --git a/common/proprietary/product/etc/sysconfig/google.xml b/common/proprietary/product/etc/sysconfig/google.xml
+index a04d5ff..6afa959 100644
+--- a/common/proprietary/product/etc/sysconfig/google.xml
++++ b/common/proprietary/product/etc/sysconfig/google.xml
+@@ -24,9 +24,6 @@
+     <allow-implicit-broadcast action="com.google.gservices.intent.action.GSERVICES_OVERRIDE" />
+     <allow-implicit-broadcast action="com.google.android.c2dm.intent.RECEIVE" />
+ 
+-    <!-- Play Store likewise must have network access to support other applications. -->
+-    <allow-in-power-save-except-idle package="com.android.vending" />
+-
+     <!-- Allow SetupWizard keeping at unrestricted mode of Battery usage. -->
+     <bg-restriction-exemption package="com.google.android.setupwizard"/>
+     <bg-restriction-exemption package="com.google.android.apps.setupwizard.searchselector"/>
